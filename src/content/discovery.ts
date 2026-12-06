@@ -15,6 +15,7 @@ const appAliases: Record<string, string> = {
   replika: "ai companion chatbot artificial intelligence",
 };
 export const SEARCH_ENTRIES: SearchEntry[] = [
+  { title: "Editorial standards and review process", description: "Who prepares and publishes the guides, what review dates mean, and how corrections are handled.", href: "/editorial-standards/", kind: "Website", keywords: "expert reviewer credentials publisher sources policy standards safeguarding independent review corrections" },
   ...APPS.map((a) => ({
     title: a.name,
     description: a.why,

@@ -1,4 +1,5 @@
 import { WebsiteSupportNotice } from "@/components/WebsiteSupportNotice";
+import { GuideAccountability } from "@/components/GuideAccountability";
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PhoneCall, ShieldAlert, MessageSquareHeart, FileWarning } from "lucide-react";
@@ -103,6 +104,7 @@ function Help() {
       <p className="mt-5 text-sm text-muted-foreground">Reporting and support links checked 21 September 2026. This is general guidance, not an emergency response service.</p>
       <p className="mt-3 text-sm"><a className={linkClass} href="https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/" target="_blank" rel="noopener noreferrer">Police guidance on reporting and handling evidence</a></p>
       <p className="mt-5"><a href="#support-services" className="font-semibold underline underline-offset-4">Go straight to support numbers and reporting services</a></p>
+      <GuideAccountability path="/help/" />
       <ol className="mt-12 space-y-8">
         {STEPS.map((s) => (
           <li key={s.n} className="grid gap-4 md:grid-cols-[80px_1fr]">

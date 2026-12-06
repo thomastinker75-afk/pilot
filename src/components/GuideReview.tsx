@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { GuideAccountability } from "@/components/GuideAccountability";
 import { publicPath } from "@/lib/public-path";
 import type { GuideUpdate } from "@/content/guide-updates";
 
@@ -83,13 +84,7 @@ export function GuideReview({
           ))}
         </ol>
       </nav>
-      <p className="mt-5 text-sm text-muted-foreground">
-        By{" "}
-        <Link to="/about/" className="underline">
-          Parent Tech Safety
-        </Link>{" "}
-        · Updated <time dateTime="2026-11-04">4 November 2026</time>
-      </p>
+      <GuideAccountability path={path} />
       <section
         className="mt-8 rounded-2xl border border-border bg-secondary p-6"
         aria-labelledby="quick-answer"

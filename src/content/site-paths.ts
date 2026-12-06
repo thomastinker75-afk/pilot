@@ -15,6 +15,7 @@ export const SITE_PATHS = [
   "/news",
   "/help",
   "/about",
+  "/editorial-standards",
   "/privacy",
 ];
 

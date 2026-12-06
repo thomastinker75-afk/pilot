@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { publicPath } from "@/lib/public-path";
 
 export function SiteFooter() {
   return (
@@ -30,6 +31,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link to="/help/" className="hover:text-primary">Worried about a child? Get Help</Link></li>
             <li><Link to="/about/" className="hover:text-primary">About this hub</Link></li>
+            <li><a href={publicPath("/editorial-standards/")} className="hover:text-primary">Editorial standards &amp; reviews</a></li>
             <li><Link to="/about/" hash="website-support" className="hover:text-primary">Website issues &amp; corrections only</Link></li>
             <li><Link to="/privacy/" className="hover:text-primary">Privacy</Link></li>
             <li><button onClick={() => window.dispatchEvent(new Event("pts-open-analytics"))} className="hover:text-primary">Analytics settings</button></li>

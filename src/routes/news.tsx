@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { UK_RESEARCH, WORLD_RESEARCH, type ResearchItem } from "@/content/research";
 import { UK_ARTICLES, WORLD_ARTICLES, type ArticleItem } from "@/content/articles";
 import { YouTubeVideo } from "@/components/YouTubeVideo";
+import { GuideAccountability } from "@/components/GuideAccountability";
 import { ArrowUpRight, Play } from "lucide-react";
 
 export const Route = createFileRoute("/news")({
@@ -129,6 +130,7 @@ function NewsPage() {
         </p>
 
       <p className="mt-4 text-sm text-muted-foreground">Research references and framing updated 21 September 2026. This is a curated list, not a live news feed or a systematic review.</p>
+      <GuideAccountability path="/news/" />
       <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-4 text-sm font-semibold underline underline-offset-4">
         {TABS.map(t => <a key={t.key} href={`#${t.key}`}>{t.label}</a>)}
       </nav>

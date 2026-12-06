@@ -1,4 +1,5 @@
 import { publicPath } from "@/lib/public-path";
+import { GuideAccountability } from "@/components/GuideAccountability";
 import {
   EDITORIAL_DATE,
   EDITORIAL_DATE_LABEL,
@@ -88,13 +89,7 @@ export function GuideEditorial({
           ))}
         </ol>
       </nav>
-      <p className="mt-5 text-sm text-muted-foreground">
-        By{" "}
-        <a href={publicPath("/about/")} className="underline">
-          Parent Tech Safety
-        </a>{" "}
-        · Editorial update <time dateTime={EDITORIAL_DATE}>{EDITORIAL_DATE_LABEL}</time>
-      </p>
+      <GuideAccountability path={path} />
       <aside
         aria-label="About this guide’s review"
         className="mt-6 rounded-2xl border border-border bg-secondary p-5"

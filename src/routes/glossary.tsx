@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { GLOSSARY, type GlossaryEntry } from "@/content/data";
 import { MessageExplainer } from "@/components/MessageExplainer";
+import { GuideAccountability } from "@/components/GuideAccountability";
 import { RiskPill } from "@/routes/index";
 import { Search } from "lucide-react";
 
@@ -70,6 +71,7 @@ function Glossary() {
         others are established expressions. Meanings vary between people, places and conversations.
         Start with curiosity, not assumptions.
       </p>
+      <GuideAccountability path="/glossary/" />
       <MessageExplainer />
 
       <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

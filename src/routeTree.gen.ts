@@ -14,6 +14,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as GlossaryRouteImport } from './routes/glossary'
+import { Route as EditorialStandardsRouteImport } from './routes/editorial-standards'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChecklistsIndexRouteImport } from './routes/checklists.index'
@@ -48,6 +49,11 @@ const HelpRoute = HelpRouteImport.update({
 const GlossaryRoute = GlossaryRouteImport.update({
   id: '/glossary',
   path: '/glossary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditorialStandardsRoute = EditorialStandardsRouteImport.update({
+  id: '/editorial-standards',
+  path: '/editorial-standards',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -104,6 +110,7 @@ const AgeGuidesAgeRoute = AgeGuidesAgeRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
   '/glossary': typeof GlossaryRoute
   '/help': typeof HelpRoute
   '/news': typeof NewsRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
   '/glossary': typeof GlossaryRoute
   '/help': typeof HelpRoute
   '/news': typeof NewsRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
   '/glossary': typeof GlossaryRoute
   '/help': typeof HelpRoute
   '/news': typeof NewsRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/editorial-standards'
     | '/glossary'
     | '/help'
     | '/news'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/editorial-standards'
     | '/glossary'
     | '/help'
     | '/news'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/editorial-standards'
     | '/glossary'
     | '/help'
     | '/news'
@@ -210,6 +222,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  EditorialStandardsRoute: typeof EditorialStandardsRoute
   GlossaryRoute: typeof GlossaryRoute
   HelpRoute: typeof HelpRoute
   NewsRoute: typeof NewsRoute
@@ -260,6 +273,13 @@ declare module '@tanstack/react-router' {
       path: '/glossary'
       fullPath: '/glossary'
       preLoaderRoute: typeof GlossaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editorial-standards': {
+      id: '/editorial-standards'
+      path: '/editorial-standards'
+      fullPath: '/editorial-standards'
+      preLoaderRoute: typeof EditorialStandardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -338,6 +358,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  EditorialStandardsRoute: EditorialStandardsRoute,
   GlossaryRoute: GlossaryRoute,
   HelpRoute: HelpRoute,
   NewsRoute: NewsRoute,
