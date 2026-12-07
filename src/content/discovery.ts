@@ -9,12 +9,13 @@ export type SearchEntry = {
 };
 const appAliases: Record<string, string> = {
   "x-twitter": "twitter x",
-  "gta-online": "grand theft auto gta 5 gta v",
+  "gta-online": "grand theft auto gta 5 gta v gta 6 gta vi realism realistic violence minors",
   "omegle-style": "omegle monkey azar chathub random video chat",
   "character-ai": "character ai chatbot artificial intelligence",
   replika: "ai companion chatbot artificial intelligence",
 };
 export const SEARCH_ENTRIES: SearchEntry[] = [
+  { title: "GTA 6: realistic violence and the risks for minors", description: "GTA VI’s PEGI 18 assessment, research on realism and aggression, and practical advice for parents.", href: "/apps/gta-online/#gta-6", kind: "App or game", keywords: "grand theft auto 6 vi gta6 children realistic violence age rating research evidence" },
   { title: "Editorial standards and review process", description: "Who prepares and publishes the guides, what review dates mean, and how corrections are handled.", href: "/editorial-standards/", kind: "Website", keywords: "expert reviewer credentials publisher sources policy standards safeguarding independent review corrections" },
   ...APPS.map((a) => ({
     title: a.name,

@@ -1,4 +1,5 @@
 import { GuideNextSteps } from "@/components/GuideNextSteps";
+import { GtaSixSection } from "@/components/GtaSixSection";
 import { GuideEditorial } from "@/components/GuideEditorial";
 import { APP_EDITORIAL } from "@/content/guide-editorial";
 import { GuideReview } from "@/components/GuideReview";
@@ -88,6 +89,7 @@ function AppDetail() {
           {update?.title ?? editorial?.title ?? `${app.name}: a guide for parents`}
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{app.detail.overview}</p>
+        {app.slug === "gta-online" && <p className="mt-4 font-semibold"><a href="#gta-6" className={linkClass}>Looking for GTA 6? Read our dedicated section on its age rating, realism and evidence.</a></p>}
 
         <dl className="mt-7 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
           <div className="bg-card p-4">
@@ -137,6 +139,7 @@ function AppDetail() {
           categoryPath="/apps/"
         />
       )}
+      {app.slug === "gta-online" && <GtaSixSection />}
       {app.detail.riskVideo && (
         <section className="mt-10">
           <p className="eyebrow">Watch first · {app.detail.riskVideo.channel}</p>

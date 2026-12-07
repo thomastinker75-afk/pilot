@@ -4,7 +4,8 @@ import { searchEntries, filterApps, SEARCH_ENTRIES, CONCERNS } from "../src/cont
 import { SITE_PATHS } from "../src/content/site-paths.ts";
 assert.equal(searchEntries("WhatsApp")[0].href, "/apps/whatsapp/");
 assert.equal(searchEntries("Twitter")[0].href, "/apps/x-twitter/");
-assert.equal(searchEntries("grand theft auto")[0].href, "/apps/gta-online/");
+assert.equal(searchEntries("grand theft auto")[0].href.split("#")[0], "/apps/gta-online/");
+assert.equal(searchEntries("GTA 6")[0].href, "/apps/gta-online/#gta-6");
 assert.equal(searchEntries("rizz")[0].kind, "Dictionary");
 assert.equal(searchEntries("💀")[0].title, "💀");
 assert.ok(
