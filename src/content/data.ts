@@ -2136,7 +2136,7 @@ export const APPS: AppGuide[] = [
   },
   {
     "slug": "gta-online",
-    "name": "GTA V / GTA Online",
+    "name": "GTA V / GTA Online / GTA6",
     "category": "Game",
     "minAge": "18+ (PEGI)",
     "lastCheckedUK": "September 2026",
