@@ -13,6 +13,13 @@ export type ArticleItem = {
 // Newest first. Older items sink to the bottom of each section.
 export const UK_ARTICLES: ArticleItem[] = [
   {
+    url: "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
+    title: "Under-16 social media account restrictions planned from 26 May 2027",
+    source: "GOV.UK",
+    description: "The government sets out planned restrictions on under-16 accounts from 26 May 2027, subject to Parliamentary approval. They are not yet in force. Services primarily used for messaging, education or online gaming are among the proposed exemptions.",
+    publishedAt: "2026-12-07",
+  },
+  {
     "url": "https://www.theguardian.com/technology/2026/aug/08/uk-children-explicit-deepfake-images-ai",
     "title": "Rising number of UK children report seeing explicit deepfakes of themselves",
     "source": "The Guardian",

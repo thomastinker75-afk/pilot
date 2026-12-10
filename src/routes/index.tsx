@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { AGE_BANDS, APPS, GLOSSARY } from "@/content/data";
 import { ConcernFinder } from "@/components/ConcernFinder";
+import { LatestUkNews } from "@/components/LatestUkNews";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -64,7 +65,7 @@ function Home() {
           </div>
         </div>
 
-        <aside className="md:col-span-4">
+        <aside className="space-y-5 md:col-span-4">
           <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
             <div className="flex items-center gap-2 text-destructive">
               <AlertTriangle className="size-4" />
@@ -83,6 +84,7 @@ function Home() {
               Open the calm-first guide <ArrowUpRight className="size-4" />
             </Link>
           </div>
+          <LatestUkNews />
         </aside>
       </section>
 

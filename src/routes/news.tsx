@@ -3,6 +3,7 @@ import { UK_RESEARCH, WORLD_RESEARCH, type ResearchItem } from "@/content/resear
 import { UK_ARTICLES, WORLD_ARTICLES, type ArticleItem } from "@/content/articles";
 import { YouTubeVideo } from "@/components/YouTubeVideo";
 import { GuideAccountability } from "@/components/GuideAccountability";
+import { newestArticles } from "@/components/LatestUkNews";
 import { ArrowUpRight, Play } from "lucide-react";
 
 export const Route = createFileRoute("/news")({
@@ -132,6 +133,7 @@ function NewsPage() {
       <p className="mt-4 text-sm text-muted-foreground">Research references and framing updated 21 September 2026. This is a curated list, not a live news feed or a systematic review.</p>
       <GuideAccountability path="/news/" />
       <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-4 text-sm font-semibold underline underline-offset-4">
+        <a href="#uk-news">UK news</a>
         {TABS.map(t => <a key={t.key} href={`#${t.key}`}>{t.label}</a>)}
       </nav>
       <section id="research" className="mt-12 scroll-mt-28"><h2 className="mb-6 font-display text-3xl">Research &amp; studies</h2><CuratedResearch /></section>
@@ -253,9 +255,9 @@ function ResearchGrid({ items }: { items: ResearchItem[] }) {
 function CuratedArticles() {
   return (
     <div className="space-y-12">
-      <section>
+      <section id="uk-news" className="scroll-mt-28">
         <div className="mb-4 flex items-baseline justify-between gap-4">
-          <h2 className="font-display text-2xl font-semibold tracking-tight">🇬🇧 UK</h2>
+          <h2 className="font-display text-2xl font-semibold tracking-tight">UK news archive</h2>
           <p className="text-xs text-muted-foreground">News & real-world incidents · newest first</p>
         </div>
         <ArticleGrid items={UK_ARTICLES} />
@@ -281,7 +283,7 @@ function ArticleGrid({ items }: { items: ArticleItem[] }) {
   }
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      {items.map((item) => (
+      {newestArticles(items).map((item) => (
         <a
           key={item.url}
           href={item.url}
